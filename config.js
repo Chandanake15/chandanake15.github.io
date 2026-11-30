@@ -6,6 +6,7 @@ const SITE = {
   linkedin:   "https://www.linkedin.com/in/YOUR-PROFILE",
   paypalLink: "https://www.paypal.com/ncp/payment/YOUR-LINK-ID", // PayPal > Pay Links & Buttons
   price:      "USD 10.00",                          // ITRAF e-book price
+  paypalEmail:"chandanake@outlook.com",
 };
 
 /* ---- do not edit below this line ---- */
