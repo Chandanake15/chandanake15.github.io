@@ -153,6 +153,13 @@
 .ppmail{display:flex;gap:6px;align-items:center;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 10px}
 .ppmail code{flex:1;font-size:13.5px;color:var(--ink);word-break:break-all}
 .ppmail button{border:0;background:var(--navy);color:#fff;border-radius:6px;padding:6px 10px;font:600 12px var(--sans);cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;margin:20px 0 12px;color:var(--muted);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.ppdetails{border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.ppdetails summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14.5px;color:var(--ink);list-style:none;display:flex;justify-content:space-between}
+.ppdetails summary::after{content:"+";color:var(--gold-2);font-size:18px;line-height:1}
+.ppdetails[open] summary::after{content:"\2212"}
+.ppdetails[open]{padding-bottom:14px}
 .order-alt{display:block;text-align:center;margin-top:10px;font-weight:600}
 </style>
 
@@ -374,33 +381,50 @@
   </div>
   <img src="images/itraf-cover.jpg" alt="ITRAF book cover" onerror="this.remove()">
 </div>
-      <div class="price" data-price>USD 00.00</div>
+      <div class="price" data-price>USD 10.00</div>
       <div class="note" style="margin-top:0">One-time payment &middot; PDF e-book<br>ISBN 978-624-212-815-3</div>
       <ul>
         <li>Complete framework in one volume</li>
         <li>Figures, tables and worked examples</li>
         <li>Integrated and advanced case studies</li>
       </ul>
-      <div id="payBlock">
-        <a class="btn btn-paypal" data-paypal href="#" target="_blank" rel="noopener">Pay with PayPal or Card</a>
-        <div class="cards-accept"><span>VISA</span><span>Mastercard</span><span>PayPal</span></div>
-        <p class="note">After payment, the e-book is emailed to your PayPal email address within 24 hours.</p>
+
+      <!-- 1. Main: PayHere card payment -->
+      <div id="cardBlock">
+        <a class="btn btn-gold" id="payhereBtn" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center">&#128274; Pay with Card</a>
+        <div class="cards-accept"><span>VISA</span><span>Mastercard</span><span>Secured by PayHere</span></div>
+        <p class="note">Secure checkout by PayHere. Your e-book is emailed to you within 24 hours of payment.</p>
       </div>
-      <div id="emailPayBlock" style="display:none">
-        <div class="paysteps">
-          <div class="pstep"><b>1</b><div>In PayPal, send <strong data-price>USD 10.00</strong> to:
-            <div class="ppmail"><code id="ppEmail"></code><button type="button" id="copyBtn">Copy</button></div>
-            <small>Choose <em>"Paying for an item or service"</em> if PayPal asks.</small></div></div>
-          <div class="pstep"><b>2</b><div>Email me your <strong>PayPal transaction ID</strong> and the email address for your e-book.</div></div>
-          <div class="pstep"><b>3</b><div>Receive your ITRAF e-book (PDF) within 24 hours.</div></div>
+      <div id="cardSoon" style="display:none">
+        <span class="btn btn-line" style="width:100%;justify-content:center;cursor:default;opacity:.7">Card payment coming soon</span>
+        <p class="note">Secure card payments by PayHere will be available shortly.</p>
+      </div>
+
+      <!-- 2. Optional: PayPal -->
+      <div id="ppSection">
+        <div class="or"><span>or pay with PayPal</span></div>
+        <div id="payBlock" style="display:none">
+          <a class="btn btn-paypal" data-paypal href="#" target="_blank" rel="noopener">Pay with PayPal</a>
         </div>
-        <a class="btn btn-paypal" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener">Open PayPal to pay</a>
-        <a class="btn btn-navy" id="txnBtn" href="#" style="width:100%;justify-content:center;margin-top:10px">Send my transaction ID</a>
+        <details id="emailPayBlock" class="ppdetails" style="display:none">
+          <summary>Pay with PayPal (send to email)</summary>
+          <div class="paysteps">
+            <div class="pstep"><b>1</b><div>In PayPal, send <strong data-price>USD 10.00</strong> to:
+              <div class="ppmail"><code id="ppEmail"></code><button type="button" id="copyBtn">Copy</button></div>
+              <small>Choose <em>"Paying for an item or service"</em> if PayPal asks.</small></div></div>
+            <div class="pstep"><b>2</b><div>Email me your <strong>PayPal transaction ID</strong> and the email address for your e-book.</div></div>
+            <div class="pstep"><b>3</b><div>Receive your ITRAF e-book (PDF) within 24 hours.</div></div>
+          </div>
+          <a class="btn btn-paypal" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener">Open PayPal to pay</a>
+          <a class="btn btn-line" id="txnBtn" href="#" style="width:100%;justify-content:center;margin-top:10px">Send my transaction ID</a>
+        </details>
       </div>
+
+      <!-- 3. Fallback: order by email -->
       <div id="orderBlock" style="display:none">
-        <a class="btn btn-navy" id="orderBtn" href="#" style="width:100%;justify-content:center">Order by email</a>
-        <p class="note">Online payment is coming soon. Email me to order your copy and I'll reply with payment details within 24 hours.</p>
+        <a class="btn btn-navy" id="orderBtn" href="#" style="width:100%;justify-content:center;margin-top:12px">Order by email</a>
       </div>
+
       <a class="order-alt" data-email href="#">Questions? Email me</a>
       <p class="buy-legal">By purchasing you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a>.</p>
     </aside>
@@ -501,25 +525,28 @@
 
   document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',()=>({pipe:runPipe,funnel:runFunnel,orci:runOrci})[b.dataset.replay]()));
 
-  /* buy box: checkout link > PayPal email payment > order by email */
+  /* buy box: PayHere card (main) + PayPal (optional) + order-by-email fallback */
   window.addEventListener('DOMContentLoaded',()=>{
     if(typeof SITE==='undefined') return;
-    const hasLink = SITE.paypalLink && !/YOUR-LINK|YOUR-PAYPAL/i.test(SITE.paypalLink);
-    const ppEmail = SITE.paypalEmail || '';
-    const subj = t => encodeURIComponent(t);
-    if(hasLink) return;
-    $('payBlock').style.display='none';
-    if(ppEmail){
+    const enc=encodeURIComponent;
+    const hasPayhere = SITE.payhereLink && !/YOUR-PAYHERE/i.test(SITE.payhereLink);
+    const hasPPLink  = SITE.paypalLink && !/YOUR-LINK|YOUR-PAYPAL/i.test(SITE.paypalLink);
+    const ppEmail    = SITE.paypalEmail || '';
+    if(hasPayhere){ $('payhereBtn').href=SITE.payhereLink; } else { $('cardBlock').style.display='none'; $('cardSoon').style.display='block'; }
+    if(hasPPLink){ $('payBlock').style.display='block'; }
+    else if(ppEmail){
       $('emailPayBlock').style.display='block';
+      if(!hasPayhere) $('emailPayBlock').open=true;
       $('ppEmail').textContent=ppEmail;
       $('copyBtn').addEventListener('click',()=>{
         const done=()=>{ $('copyBtn').textContent='Copied!'; setTimeout(()=>$('copyBtn').textContent='Copy',1800); };
         if(navigator.clipboard) navigator.clipboard.writeText(ppEmail).then(done,()=>{}); else { const r=document.createRange(); r.selectNode($('ppEmail')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); done(); }
       });
-      $('txnBtn').href='mailto:'+SITE.email+'?subject='+subj('ITRAF e-book payment – transaction ID')+'&body='+subj('Hello Chandana,\n\nI have paid '+SITE.price+' via PayPal for the ITRAF e-book.\n\nPayPal transaction ID:\nMy name:\nEmail to receive the e-book:\n\nThank you.');
-    } else {
+      $('txnBtn').href='mailto:'+SITE.email+'?subject='+enc('ITRAF e-book payment – transaction ID')+'&body='+enc('Hello Chandana,\n\nI have paid '+SITE.price+' via PayPal for the ITRAF e-book.\n\nPayPal transaction ID:\nMy name:\nEmail to receive the e-book:\n\nThank you.');
+    } else { $('ppSection').style.display='none'; }
+    if(!hasPayhere && !hasPPLink && !ppEmail){
       $('orderBlock').style.display='block';
-      $('orderBtn').href='mailto:'+SITE.email+'?subject='+subj('Order: ITRAF – The Complete Guide (e-book)')+'&body='+subj('Hello Chandana,\n\nI would like to order the ITRAF e-book.\n\nName:\nCountry:\n\nThank you.');
+      $('orderBtn').href='mailto:'+SITE.email+'?subject='+enc('Order: ITRAF – The Complete Guide (e-book)')+'&body='+enc('Hello Chandana,\n\nI would like to order the ITRAF e-book.\n\nName:\nCountry:\n\nThank you.');
     }
   });
 })();
