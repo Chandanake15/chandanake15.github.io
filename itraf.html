@@ -160,6 +160,9 @@
 .ppdetails summary::after{content:"+";color:var(--gold-2);font-size:18px;line-height:1}
 .ppdetails[open] summary::after{content:"\2212"}
 .ppdetails[open]{padding-bottom:14px}
+.ph-mount{display:flex;justify-content:center;min-height:10px}
+.ph-mount:empty{display:none}
+.ph-test{margin-top:10px;font-size:12.5px;font-weight:600;color:#9a5b00;background:#fff4dc;border:1px solid #f0d49a;border-radius:8px;padding:8px 10px;text-align:center}
 .order-alt{display:block;text-align:center;margin-top:10px;font-weight:600}
 </style>
 
@@ -391,7 +394,9 @@
 
       <!-- 1. Main: PayHere card payment -->
       <div id="cardBlock">
-        <a class="btn btn-gold" id="payhereBtn" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center">&#128274; Pay with Card</a>
+        <div id="payhereMount" class="ph-mount"></div>
+        <a class="btn btn-gold" id="payhereBtn" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center;display:none">&#128274; Pay with Card</a>
+        <div class="ph-test" id="phTest" style="display:none">TEST MODE: no real payment is taken. Live card payments coming soon.</div>
         <div class="cards-accept"><span>VISA</span><span>Mastercard</span><span>Secured by PayHere</span></div>
         <p class="note">Secure checkout by PayHere. Your e-book is emailed to you within 24 hours of payment.</p>
       </div>
@@ -532,11 +537,19 @@
     const hasPayhere = SITE.payhereLink && !/YOUR-PAYHERE/i.test(SITE.payhereLink);
     const hasPPLink  = SITE.paypalLink && !/YOUR-LINK|YOUR-PAYPAL/i.test(SITE.paypalLink);
     const ppEmail    = SITE.paypalEmail || '';
-    if(hasPayhere){ $('payhereBtn').href=SITE.payhereLink; } else { $('cardBlock').style.display='none'; $('cardSoon').style.display='block'; }
+    const ph = SITE.payhere || {};
+    const hasPHButton = ph.id && !/YOUR/i.test(ph.id);
+    if(hasPHButton){
+      const mount=$('payhereMount');
+      mount.innerHTML='<div id="payhere-form" data-pay-id="'+ph.id+'" data-type="'+(ph.type||'LIVE')+'"></div>';
+      const sc=document.createElement('script'); sc.id='payhere-button'; sc.src=ph.script; mount.appendChild(sc);
+      if(String(ph.type).toUpperCase()==='SANDBOX') $('phTest').style.display='block';
+    } else if(hasPayhere){ $('payhereBtn').href=SITE.payhereLink; $('payhereBtn').style.display='flex'; }
+    else { $('cardBlock').style.display='none'; $('cardSoon').style.display='block'; }
     if(hasPPLink){ $('payBlock').style.display='block'; }
     else if(ppEmail){
       $('emailPayBlock').style.display='block';
-      if(!hasPayhere) $('emailPayBlock').open=true;
+      if(!hasPayhere && !hasPHButton) $('emailPayBlock').open=true;
       $('ppEmail').textContent=ppEmail;
       $('copyBtn').addEventListener('click',()=>{
         const done=()=>{ $('copyBtn').textContent='Copied!'; setTimeout(()=>$('copyBtn').textContent='Copy',1800); };
@@ -544,7 +557,7 @@
       });
       $('txnBtn').href='mailto:'+SITE.email+'?subject='+enc('ITRAF e-book payment – transaction ID')+'&body='+enc('Hello Chandana,\n\nI have paid '+SITE.price+' via PayPal for the ITRAF e-book.\n\nPayPal transaction ID:\nMy name:\nEmail to receive the e-book:\n\nThank you.');
     } else { $('ppSection').style.display='none'; }
-    if(!hasPayhere && !hasPPLink && !ppEmail){
+    if(!hasPayhere && !hasPHButton && !hasPPLink && !ppEmail){
       $('orderBlock').style.display='block';
       $('orderBtn').href='mailto:'+SITE.email+'?subject='+enc('Order: ITRAF – The Complete Guide (e-book)')+'&body='+enc('Hello Chandana,\n\nI would like to order the ITRAF e-book.\n\nName:\nCountry:\n\nThank you.');
     }
