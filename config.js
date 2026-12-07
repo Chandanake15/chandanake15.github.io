@@ -3,7 +3,7 @@
    ========================================================= */
 const SITE = {
   email:      "chandanake@outlook.com",            // your contact email
-  linkedin:   "https://www.linkedin.com/in/YOUR-PROFILE",
+  linkedin:   linkedin:   "https://www.linkedin.com/in/chandana-gunasiri-47b792255",
 payhere: {
   id:     "o7ecee351",
   type:   "SANDBOX",
