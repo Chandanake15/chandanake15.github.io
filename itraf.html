@@ -172,6 +172,7 @@
     <div class="reveal">
       <div class="crumbs"><a href="publications.html">Publications</a> / ITRAF</div>
       <h1 style="font-size:46px"><em>ITRAF</em>: The Integrated Technology Risk Assessment Framework</h1>
+      <p style="font-size:14px;color:var(--gold);margin-bottom:10px;font-weight:600;letter-spacing:.3px">Presented at the 15th Annual International Research Conference 2026 &middot; South Eastern University of Sri Lanka</p>
       <p>The Complete Guide. Measure how <strong style="color:#fff">complete</strong> your technology risk assessment is, how <strong style="color:#fff">well</strong> your controls work, and how much <strong style="color:#fff">confidence</strong> your Board can place in the result.</p>
       <div class="actions"><a class="btn btn-gold" href="#buy">Get the e-book</a><a class="btn btn-outline" href="#scenario">See how it works</a></div>
     </div>
@@ -384,7 +385,8 @@
   </div>
   <img src="images/itraf-cover.jpg" alt="ITRAF book cover" onerror="this.remove()">
 </div>
-      <div class="price" data-price>USD 10.00</div>
+      <div class="price" data-price>LKR 3,200</div>
+      <div class="note" style="margin:-2px 0 6px">approx. <span data-price-usd>USD 10.00</span></div>
       <div class="note" style="margin-top:0">One-time payment &middot; PDF e-book<br>ISBN 978-624-212-815-3</div>
       <ul>
         <li>Complete framework in one volume</li>
@@ -414,7 +416,7 @@
         <details id="emailPayBlock" class="ppdetails" style="display:none">
           <summary>Pay with PayPal (send to email)</summary>
           <div class="paysteps">
-            <div class="pstep"><b>1</b><div>In PayPal, send <strong data-price>USD 10.00</strong> to:
+            <div class="pstep"><b>1</b><div>In PayPal, send <strong data-price-usd>USD 10.00</strong> to:
               <div class="ppmail"><code id="ppEmail"></code><button type="button" id="copyBtn">Copy</button></div>
               <small>Choose <em>"Paying for an item or service"</em> if PayPal asks.</small></div></div>
             <div class="pstep"><b>2</b><div>Email me your <strong>PayPal transaction ID</strong> and the email address for your e-book.</div></div>
@@ -555,7 +557,7 @@
         const done=()=>{ $('copyBtn').textContent='Copied!'; setTimeout(()=>$('copyBtn').textContent='Copy',1800); };
         if(navigator.clipboard) navigator.clipboard.writeText(ppEmail).then(done,()=>{}); else { const r=document.createRange(); r.selectNode($('ppEmail')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); done(); }
       });
-      $('txnBtn').href='mailto:'+SITE.email+'?subject='+enc('ITRAF e-book payment – transaction ID')+'&body='+enc('Hello Chandana,\n\nI have paid '+SITE.price+' via PayPal for the ITRAF e-book.\n\nPayPal transaction ID:\nMy name:\nEmail to receive the e-book:\n\nThank you.');
+      $('txnBtn').href='mailto:'+SITE.email+'?subject='+enc('ITRAF e-book payment – transaction ID')+'&body='+enc('Hello Chandana,\n\nI have paid '+(SITE.priceUSD||SITE.price)+' via PayPal for the ITRAF e-book.\n\nPayPal transaction ID:\nMy name:\nEmail to receive the e-book:\n\nThank you.');
     } else { $('ppSection').style.display='none'; }
     if(!hasPayhere && !hasPHButton && !hasPPLink && !ppEmail){
       $('orderBlock').style.display='block';
@@ -589,7 +591,6 @@
         <h4>Connect</h4>
         <ul>
           <li><a data-email href="#">Email</a></li>
-          <li><a data-linkedin href="#" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="itraf.html#buy">Buy the e-book</a></li>
         </ul>
       </div>
