@@ -3,12 +3,7 @@
    ========================================================= */
 const SITE = {
   email:      "chandanake@outlook.com",            // your contact email
-  payhere: {                                        // PayHere Pay Button (from PayHere dashboard)
-    id:     "o7ecee351",
-    type:   "SANDBOX",                              // change to "LIVE" when approved
-    script: "https://sandbox.payhere.lk/payhere.pay.button.js",
-  },
-  payhereLink:"YOUR-PAYHERE-LINK",                 // PayHere payment link (main "Pay with Card" button)
+  payhereLink:"https://payhere.lk/pay/o9715fa5c",                 // paste your LIVE PayHere Payment Link here (LKR 3,200)
   paypalLink: "https://www.paypal.com/ncp/payment/YOUR-LINK-ID", // PayPal > Pay Links & Buttons
   price:      "LKR 3,200",                          // ITRAF e-book price shown on the site (LKR)
   priceUSD:   "USD 10.00",                          // approx. USD price (shown for reference + used for PayPal)

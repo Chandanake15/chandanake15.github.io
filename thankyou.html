@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank you for your order | Chandana Gunasiri</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Thank you for buying ITRAF: The Complete Guide.">
+<meta property="og:title" content="Thank you for your order | Chandana Gunasiri">
+<meta property="og:description" content="Thank you for buying ITRAF: The Complete Guide.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1630'/><text x='50%' y='58%' text-anchor='middle' font-family='Georgia' font-size='30' fill='%23c9973b'>CG</text></svg>">
+<script src="config.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">CG</span><span>Chandana Gunasiri<small>Technology Risk &amp; Governance</small></span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="cta" href="itraf.html#buy">Buy ITRAF</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<style>
+.result{max-width:760px;margin:0 auto;text-align:center}
+.tick{width:92px;height:92px;border-radius:50%;background:#e6f5ee;display:grid;place-items:center;margin:0 auto 22px;animation:pop .6s cubic-bezier(.2,.9,.3,1.4)}
+.tick svg{width:46px;height:46px}
+.tick path{stroke:#2f9e6e;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .35s forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.result h1{font-size:40px;margin-bottom:12px}
+.result .lead{color:var(--ink-2);font-size:18px;margin-bottom:30px}
+.ref{display:inline-block;background:var(--gold-soft);color:var(--gold-2);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:28px}
+.steps{text-align:left;display:grid;gap:14px;margin:0 0 30px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.step b.n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:var(--serif)}
+.step h3{font-size:16.5px;margin-bottom:4px}
+.step p{color:var(--ink-2);font-size:15px;margin:0}
+.help{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px 20px;color:var(--ink-2);font-size:15px;margin-bottom:28px}
+</style>
+<section style="padding:70px 0 90px">
+  <div class="container result">
+    <div class="tick"><svg viewBox="0 0 52 52"><path d="M14 27 l8 8 l16 -18"/></svg></div>
+    <h1>Thank you for your order!</h1>
+    <p class="lead">Your payment for <b>ITRAF: The Integrated Technology Risk Assessment Framework &ndash; The Complete Guide</b> was received.</p>
+    <div class="ref" id="ref" style="display:none">Order reference: <span id="refval"></span></div>
+    <div class="steps">
+      <div class="step"><b class="n">1</b><div><h3>Payment receipt</h3><p>PayHere has emailed you a payment receipt. Keep it for your records.</p></div></div>
+      <div class="step"><b class="n">2</b><div><h3>Your e-book is on its way</h3><p>I will email your copy of ITRAF (PDF) to the email address you used at checkout, <b>within 24 hours</b>.</p></div></div>
+      <div class="step"><b class="n">3</b><div><h3>Check your inbox</h3><p>If you don't see my email, please check your <b>spam or promotions</b> folder.</p></div></div>
+    </div>
+    <div class="help">Not received your e-book within 24 hours, or used a different email address? Email me at <a data-email="text" href="#">chandanake@outlook.com</a> with your name and payment reference, and I'll sort it out quickly.</div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-navy" href="index.html">Back to home</a>
+      <a class="btn btn-line" href="publications.html">View publications</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const q=new URLSearchParams(location.search);
+  const ref=q.get('order_id')||q.get('orderId')||q.get('payment_id')||q.get('reference');
+  if(ref && /^[\w\-]{1,60}$/.test(ref)){ document.getElementById('refval').textContent=ref; document.getElementById('ref').style.display='inline-block'; }
+})();
+</script>
+
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="logo" href="index.html"><span class="logo-mark">CG</span><span>Chandana Gunasiri<small>Technology Risk &amp; Governance</small></span></a>
+        <p style="margin-top:16px;max-width:380px">Author of ITRAF, the Integrated Technology Risk Assessment Framework, a governance-driven approach to technology risk coverage, assessment and assurance.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="publications.html">Publications</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="refund.html">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a data-email href="#">Email</a></li>
+          <li><a href="itraf.html#buy">Buy the e-book</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>&copy; <span data-year>2026</span> Chandana Gunasiri. All rights reserved.</span><span>ITRAF &middot; Integrated Technology Risk Assessment Framework</span></div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "65fd63d18f0745538b5b017050670c2f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
